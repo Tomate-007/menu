@@ -1,1 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Menu Famille — PWA</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>🍽️ Menu Famille</h1>
+      <p class="subtitle">Semaines, plats récurrents &amp; liste de courses</p>
+    </div>
+    <button id="generate-week-btn" class="btn btn-primary" type="button">
+      🎲 Générer une semaine
+    </button>
+  </header>
 
+  <nav class="tabs" aria-label="Navigation principale">
+    <button class="tab-btn active" data-tab="planning" type="button">Semaine</button>
+    <button class="tab-btn" data-tab="dishes" type="button">Plats</button>
+    <button class="tab-btn" data-tab="history" type="button">Historique</button>
+    <button class="tab-btn" data-tab="groceries" type="button">Courses</button>
+  </nav>
+
+  <main class="container">
+    <!-- Onglet Semaine -->
+    <section id="tab-planning" class="tab-panel active">
+      <div class="week-bar">
+        <label for="week-select">Semaine sélectionnée :</label>
+        <select id="week-select"></select>
+        <button id="save-week-btn" class="btn btn-secondary" type="button">
+          💾 Sauvegarder dans l'historique
+        </button>
+      </div>
+      <div id="days-grid" class="days-grid"></div>
+    </section>
+
+    <!-- Onglet Plats -->
+    <section id="tab-dishes" class="tab-panel">
+      <div class="filters">
+        <input id="dish-search" type="search" placeholder="Rechercher un plat..." />
+        <select id="season-filter">
+          <option value="all">Toutes saisons</option>
+          <option value="printemps">Printemps</option>
+          <option value="ete">Été</option>
+          <option value="automne">Automne</option>
+          <option value="hiver">Hiver</option>
+        </select>
+      </div>
+      <div id="dishes-list" class="cards-grid"></div>
+    </section>
+
+    <!-- Onglet Historique -->
+    <section id="tab-history" class="tab-panel">
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+    <!-- Onglet Courses -->
+    <section id="tab-groceries" class="tab-panel">
+      <div class="groceries-header">
+        <h2>Ingrédients de la semaine</h2>
+        <button id="clear-checks-btn" class="btn btn-secondary" type="button">
+          Réinitialiser les cases
+        </button>
+      </div>
+      <ul id="groceries-list" class="groceries-list"></ul>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
