@@ -1,0 +1,26 @@
+[
+  {
+    "week": "Semaine récente",
+    "days": {
+      "Samedi": "Ratatouille & grillades",
+      "Dimanche": "Poulet curry & riz",
+      "Lundi": "Grillades & taboulé",
+      "Mardi": "Pâtes au thon",
+      "Mercredi": "Tortellinis sauce tomate",
+      "Jeudi": "Salade composée",
+      "Vendredi": "Hamburgers maison"
+    }
+  },
+  {
+    "week": "Semaine précédente",
+    "days": {
+      "Samedi": "Filet mignon & légumes",
+      "Dimanche": "Blanquette de veau",
+      "Lundi": "Brochettes & taboulé",
+      "Mardi": "Pâtes au thon",
+      "Mercredi": "Chili con carne",
+      "Jeudi": "Salade composée",
+      "Vendredi": "Lentilles & saucisses"
+    }
+  }
+]
