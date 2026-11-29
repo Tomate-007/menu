@@ -1,0 +1,14 @@
+[
+  { "id": "chili", "name": "Chili con carne", "seasons": ["automne", "hiver"], "ingredients": ["bœuf haché", "haricots rouges", "tomates concassées", "oignon", "riz"] },
+  { "id": "ratatouille", "name": "Ratatouille & grillades", "seasons": ["printemps", "ete"], "ingredients": ["courgettes", "aubergines", "poivrons", "tomates", "viande à griller"] },
+  { "id": "tortellinis", "name": "Tortellinis sauce tomate", "seasons": ["printemps", "automne", "hiver"], "ingredients": ["tortellinis", "coulis de tomate", "parmesan"] },
+  { "id": "poulet-curry", "name": "Poulet curry & riz", "seasons": ["printemps", "automne", "hiver"], "ingredients": ["blancs de poulet", "curry", "crème ou lait de coco", "riz"] },
+  { "id": "blanquette", "name": "Blanquette de veau", "seasons": ["automne", "hiver"], "ingredients": ["veau", "carottes", "champignons", "crème", "riz"] },
+  { "id": "pates-thon", "name": "Pâtes au thon", "seasons": ["printemps", "ete", "automne", "hiver"], "ingredients": ["pâtes", "thon en boîte", "tomates ou crème"] },
+  { "id": "salade-composee", "name": "Salade composée", "seasons": ["printemps", "ete"], "ingredients": ["salade verte", "tomates", "maïs", "œufs ou jambon"] },
+  { "id": "filet-mignon", "name": "Filet mignon & légumes", "seasons": ["automne", "hiver"], "ingredients": ["filet mignon", "légumes de saison", "pommes de terre ou purée"] },
+  { "id": "hamburgers", "name": "Hamburgers maison", "seasons": ["printemps", "ete", "automne", "hiver"], "ingredients": ["pains burger", "steaks hachés", "cheddar", "salade", "tomate"] },
+  { "id": "gratin-dauphinois", "name": "Gratin & émincé", "seasons": ["automne", "hiver"], "ingredients": ["pommes de terre", "crème", "émincé de porc ou volaille"] },
+  { "id": "brochettes-taboule", "name": "Brochettes & taboulé", "seasons": ["printemps", "ete"], "ingredients": ["brochettes", "semoule", "tomates", "concombre", "menthe"] },
+  { "id": "lentilles-saucisses", "name": "Lentilles & saucisses", "seasons": ["automne", "hiver"], "ingredients": ["lentilles", "saucisses", "carottes", "oignon"] }
+]
