@@ -15,10 +15,3 @@ Application web statique (HTML/CSS/JS pur, sans serveur ni base de données exte
 - **Liste de courses automatique :** regroupe les ingrédients par rayon (Boucherie, Poissonnerie, Légumes, Crèmerie, Épicerie) sans compter en double les jours de restes.
 - **Impression format frigo :** bouton d'impression dédié masquant l'interface pour afficher uniquement la grille de la semaine.
 
-## 🚀 Déploiement sur GitHub Pages
-
-1. Créez un nouveau dépôt sur GitHub (ex. `menu-famille`).
-2. Ajoutez les fichiers (`index.html`, `css/style.css`, `js/app.js`, `data/dishes.json`, `data/history.json`, `README.md`).
-3. Allez dans **Settings → Pages**.
-4. Dans **Source**, sélectionnez `Deploy from a branch`, choisissez `main` et le dossier `/ (root)`, puis cliquez sur **Save**.
-5. Votre application sera accessible en ligne sur `https://<votre-pseudo>.github.io/menu-famille/` (et installable sur l'écran d'accueil de votre téléphone).
