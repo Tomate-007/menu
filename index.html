@@ -294,79 +294,380 @@
     ];
 
     const INITIAL_HISTORY = [
-      {
-        week: "Sem 49",
-        days: {
-          Samedi: "Tartes flambées",
-          Dimanche: "Blanquette de veau",
-          Lundi: "Filet mignon",
-          Mardi: "Pâtes au thon",
-          Mercredi: "Blanquette de veau",
-          Jeudi: "Spaetzle oignons lardons",
-          Vendredi: "Pizza"
-        }
-      },
-      {
-        week: "Sem 48",
-        days: {
-          Samedi: "Bouchées à la reine",
-          Dimanche: "Filet mignon",
-          Lundi: "Couscous",
-          Mardi: "Pâtes au thon",
-          Mercredi: "Bouchées à la reine",
-          Jeudi: "Filet mignon",
-          Vendredi: "Hamburgers"
-        }
-      },
-      {
-        week: "Sem 47",
-        days: {
-          Samedi: "Choucroute",
-          Dimanche: "Filet mignon",
-          Lundi: "Parmentier de canard",
-          Mardi: "Potée chou",
-          Mercredi: "Choucroute",
-          Jeudi: "Pâtes au thon",
-          Vendredi: "Parmentier de canard"
-        }
-      },
-      {
-        week: "Sem 46",
-        days: {
-          Samedi: "Lentilles",
-          Dimanche: "Poulet curry",
-          Lundi: "Potée chou",
-          Mardi: "Pâtes au thon",
-          Mercredi: "Spaetzle oignons lardons",
-          Jeudi: "Poulet curry",
-          Vendredi: "Potée chou"
-        }
-      },
-      {
-        week: "Sem 35",
-        days: {
-          Samedi: "Brochettes",
-          Dimanche: "Poulet curry",
-          Lundi: "Grillades",
-          Mardi: "Pâtes au thon",
-          Mercredi: "Tortellinis",
-          Jeudi: "Aubergines farcies",
-          Vendredi: "Pizza"
-        }
-      },
-      {
-        week: "Sem 14",
-        days: {
-          Samedi: "Tortellinis",
-          Dimanche: "Baeckeoffe",
-          Lundi: "Filet mignon",
-          Mardi: "Lentilles",
-          Mercredi: "Tortellinis",
-          Jeudi: "Baeckeoffe",
-          Vendredi: "Filet mignon"
-        }
-      }
-    ];
+      [
+  {
+    "week": "Sem 49",
+    "days": {
+      "Samedi": "Jambon croûte, baguettes, flammekueche",
+      "Dimanche": "Blanquette de veau",
+      "Lundi": "Riz, rognons, fricassée",
+      "Mardi": "Endives au jambon, purée",
+      "Mercredi": "Jambon croûte",
+      "Jeudi": "Blanquette, spaetzle",
+      "Vendredi": "À définir"
+    }
+  },
+  {
+    "week": "Sem 48",
+    "days": {
+      "Samedi": "Bouchées à la reine",
+      "Dimanche": "Filet mignon",
+      "Lundi": "Poisson, couscous, choux de Bruxelles",
+      "Mardi": "À définir",
+      "Mercredi": "Poisson, choux de Bruxelles",
+      "Jeudi": "Filet mignon",
+      "Vendredi": "Bouchées à la reine"
+    }
+  },
+  {
+    "week": "Sem 47",
+    "days": {
+      "Samedi": "Choucroute",
+      "Dimanche": "Steaks, escalope de dinde",
+      "Lundi": "Parmentier de canard",
+      "Mardi": "Potée chou",
+      "Mercredi": "Choucroute",
+      "Jeudi": "Poisson, pâtes",
+      "Vendredi": "Parmentier de canard"
+    }
+  },
+  {
+    "week": "Sem 46",
+    "days": {
+      "Samedi": "Lentilles",
+      "Dimanche": "Cuisses de poulet curry",
+      "Lundi": "Potée chou",
+      "Mardi": "Poisson",
+      "Mercredi": "Ragoût porc, spaetzle",
+      "Jeudi": "Cuisses de poulet",
+      "Vendredi": "Potée chou"
+    }
+  },
+  {
+    "week": "Sem 45",
+    "days": {
+      "Samedi": "Macaronis",
+      "Dimanche": "Ragoût émincé",
+      "Lundi": "Poêlée poisson, riz",
+      "Mardi": "Estomac farci",
+      "Mercredi": "Macaronis, tarte",
+      "Jeudi": "Ragoût",
+      "Vendredi": "Poisson, croques œufs"
+    }
+  },
+  {
+    "week": "Sem 44 (vacances)",
+    "days": {
+      "Samedi": "Soupe, gaufres, pizza",
+      "Dimanche": "Palette, haricots",
+      "Lundi": "Pain de viande",
+      "Mardi": "Grillades",
+      "Mercredi": "Carbo",
+      "Jeudi": "Palette",
+      "Vendredi": "Pain de viande"
+    }
+  },
+  {
+    "week": "Sem 43 (vacances)",
+    "days": {
+      "Samedi": "Lapin",
+      "Dimanche": "À définir",
+      "Lundi": "Lasagnes, poisson",
+      "Mardi": "Grillades",
+      "Mercredi": "Lapin, soupe",
+      "Jeudi": "Spaetzle, palette",
+      "Vendredi": "Lasagnes"
+    }
+  },
+  {
+    "week": "Sem 41",
+    "days": {
+      "Samedi": "Boulettes sauce tomate",
+      "Dimanche": "Palette",
+      "Lundi": "Épaule d'agneau, courgettes grillées",
+      "Mardi": "Poisson, riz",
+      "Mercredi": "Boulettes, restes viande",
+      "Jeudi": "À définir",
+      "Vendredi": "Tchatchouka"
+    }
+  },
+  {
+    "week": "Sem 37",
+    "days": {
+      "Samedi": "Courgettes, grillades, escalopes porc, petits pains poulet",
+      "Dimanche": "Escalopes de dinde",
+      "Lundi": "Salade pommes de terre, knacks",
+      "Mardi": "Pâtes au thon, restes",
+      "Mercredi": "Plat cuisiné, soupe",
+      "Jeudi": "Couscous courgettes, chips, restes",
+      "Vendredi": "Purée, canard"
+    }
+  },
+  {
+    "week": "Sem 36",
+    "days": {
+      "Samedi": "Ragoût, gnocchis, petits pains, palette",
+      "Dimanche": "Brochettes, filet mignon",
+      "Lundi": "Spaetzle, chipos, rostis",
+      "Mardi": "Poisson, surimi, pâtes, salade pâtes",
+      "Mercredi": "Ragoût, riz, tchatchouka",
+      "Jeudi": "Salade pommes de terre, knacks, restes",
+      "Vendredi": "À définir"
+    }
+  },
+  {
+    "week": "Sem 35",
+    "days": {
+      "Samedi": "Steaks frites, brochettes, pizza",
+      "Dimanche": "Poulet",
+      "Lundi": "Veau à l'italienne, restes",
+      "Mardi": "Merguez, chipos, saucisses, pommes de terre",
+      "Mercredi": "Carbo, tarte courgettes",
+      "Jeudi": "Salade de pâtes",
+      "Vendredi": "Aubergines farcies, riz"
+    }
+  },
+  {
+    "week": "Sem 34",
+    "days": {
+      "Samedi": "Pâtes, courgettes, ricotta",
+      "Dimanche": "Steaks, cervelas",
+      "Lundi": "Wraps",
+      "Mardi": "Saumon, ratatouille, côtelettes",
+      "Mercredi": "Bœuf froid, pâtes sauce tomate, tchatchouka",
+      "Jeudi": "Tomates farcies",
+      "Vendredi": "Ratatouille"
+    }
+  },
+  {
+    "week": "Sem 33",
+    "days": {
+      "Samedi": "Lasagnes d'aubergines, resto",
+      "Dimanche": "Cuisses de poulet, haricots verts",
+      "Lundi": "Salade pommes de terre, knacks, cuisses poulet",
+      "Mardi": "Salade, restes",
+      "Mercredi": "Lasagnes, focaccia",
+      "Jeudi": "Bœuf froid",
+      "Vendredi": "Salade pâtes, ragoût, chipos, saucisses"
+    }
+  },
+  {
+    "week": "Sem 31",
+    "days": {
+      "Samedi": "Poisson, courgettes",
+      "Dimanche": "Tchatchouka",
+      "Lundi": "Émincé porc, poisson",
+      "Mardi": "Grillades",
+      "Mercredi": "Salade pâtes, poulet rôti",
+      "Jeudi": "Salade pommes de terre",
+      "Vendredi": "Grillades, chips"
+    }
+  },
+  {
+    "week": "Sem 29",
+    "days": {
+      "Samedi": "Filet mignon, pâtes au thon",
+      "Dimanche": "Truite, Ebly",
+      "Lundi": "Brochettes, salade, haricots",
+      "Mardi": "Pâtes crevettes, salade composée",
+      "Mercredi": "Filet mignon, légumes, croque-monsieur",
+      "Jeudi": "Grillades, salade champignons",
+      "Vendredi": "Grillades, salade composée, taboulé, croque-monsieur"
+    }
+  },
+  {
+    "week": "Sem 28",
+    "days": {
+      "Samedi": "Tortellinis",
+      "Dimanche": "Filet mignon",
+      "Lundi": "Émincé",
+      "Mardi": "À définir",
+      "Mercredi": "Tortellinis",
+      "Jeudi": "Salade pommes de terre, haricots",
+      "Vendredi": "Grillades, hamburgers"
+    }
+  },
+  {
+    "week": "Sem 27",
+    "days": {
+      "Samedi": "Salade Ebly composée, burger / resto",
+      "Dimanche": "Poulet grillé",
+      "Lundi": "À définir",
+      "Mardi": "À définir",
+      "Mercredi": "Restes",
+      "Jeudi": "Pâtes au thon",
+      "Vendredi": "Hamburgers"
+    }
+  },
+  {
+    "week": "Sem 26",
+    "days": {
+      "Samedi": "Aubergines farcies, riz",
+      "Dimanche": "À définir",
+      "Lundi": "Poêlée surimis / crevettes",
+      "Mardi": "Grillades",
+      "Mercredi": "Aubergines farcies, riz",
+      "Jeudi": "Salade pommes de terre, knacks",
+      "Vendredi": "Poêlée, grillades"
+    }
+  },
+  {
+    "week": "Sem 25",
+    "days": {
+      "Samedi": "Ragoût, pizza",
+      "Dimanche": "Brochettes",
+      "Lundi": "Émincé porc, gratin",
+      "Mardi": "À définir",
+      "Mercredi": "Ragoût",
+      "Jeudi": "Carbo",
+      "Vendredi": "Émincé porc, grillades"
+    }
+  },
+  {
+    "week": "Sem 24",
+    "days": {
+      "Samedi": "Tortellinis",
+      "Dimanche": "Grillades",
+      "Lundi": "Pain de viande",
+      "Mardi": "Poisson",
+      "Mercredi": "Tortellinis, tarte",
+      "Jeudi": "Émincé",
+      "Vendredi": "Pain de viande"
+    }
+  },
+  {
+    "week": "Sem 19",
+    "days": {
+      "Samedi": "Cuisses de canard",
+      "Dimanche": "Grillades, cordons bleus",
+      "Lundi": "Poêlée surimis / crevettes",
+      "Mardi": "Pain de viande, haricots, taboulé",
+      "Mercredi": "Côte maturée, restes, grillades",
+      "Jeudi": "À définir",
+      "Vendredi": "Couscous"
+    }
+  },
+  {
+    "week": "Sem 18 (vac)",
+    "days": {
+      "Samedi": "Ragoût",
+      "Dimanche": "Salades",
+      "Lundi": "Poisson",
+      "Mardi": "À définir",
+      "Mercredi": "Ragoût",
+      "Jeudi": "Grillades",
+      "Vendredi": "À définir"
+    }
+  },
+  {
+    "week": "Sem 17 (vac)",
+    "days": {
+      "Samedi": "Chili",
+      "Dimanche": "Ragoût agneau, émincé, côtelettes",
+      "Lundi": "À définir",
+      "Mardi": "Pâtes, champignons",
+      "Mercredi": "Chili",
+      "Jeudi": "Ragoût",
+      "Vendredi": "À définir"
+    }
+  },
+  {
+    "week": "Sem 16",
+    "days": {
+      "Samedi": "Haricots blancs à la tomate, purée",
+      "Dimanche": "Poulet",
+      "Lundi": "Saucisse, émincé poisson, risotto",
+      "Mardi": "À définir",
+      "Mercredi": "Haricots blancs à la tomate",
+      "Jeudi": "Poulet",
+      "Vendredi": "Lasagnes, tarte courgettes"
+    }
+  },
+  {
+    "week": "Sem 15",
+    "days": {
+      "Samedi": "Paupiettes, spaetzle, grillades, salade",
+      "Dimanche": "À définir",
+      "Lundi": "Boulettes",
+      "Mardi": "Penne crevettes, tarte",
+      "Mercredi": "Paupiettes, spaetzle, gnocchis",
+      "Jeudi": "Crozets, oignons",
+      "Vendredi": "Grillades, pizza"
+    }
+  },
+  {
+    "week": "Sem 14",
+    "days": {
+      "Samedi": "Spaghettis bolognaise",
+      "Dimanche": "Baeckeoffe, poisson",
+      "Lundi": "Filet mignon, haricots",
+      "Mardi": "Riz, émincé",
+      "Mercredi": "Spaghettis",
+      "Jeudi": "Baeckeoffe",
+      "Vendredi": "Filet mignon"
+    }
+  },
+  {
+    "week": "Sem 13",
+    "days": {
+      "Samedi": "Macaronis",
+      "Dimanche": "Filet agneau, haricots, grillades",
+      "Lundi": "Cuisses de poulet farcies, purée",
+      "Mardi": "Fleischschnacka, salade",
+      "Mercredi": "Macaronis, soupe, knacks",
+      "Jeudi": "Paella ou poisson",
+      "Vendredi": "Tartes flambées"
+    }
+  },
+  {
+    "week": "Sem 12",
+    "days": {
+      "Samedi": "Lentilles",
+      "Dimanche": "Poulet curry",
+      "Lundi": "Émincé veau à l'italienne",
+      "Mardi": "Poisson, riz, gratin courgettes",
+      "Mercredi": "Lentilles",
+      "Jeudi": "Poulet curry",
+      "Vendredi": "Émincé veau"
+    }
+  },
+  {
+    "week": "Sem 5",
+    "days": {
+      "Samedi": "Lentilles",
+      "Dimanche": "Cuisses de canard",
+      "Lundi": "Blanquette",
+      "Mardi": "Paella",
+      "Mercredi": "Lentilles",
+      "Jeudi": "Cuisses de canard",
+      "Vendredi": "Blanquette"
+    }
+  },
+  {
+    "week": "Sem 4",
+    "days": {
+      "Samedi": "Ratatouille, Ebly",
+      "Dimanche": "Palette",
+      "Lundi": "Bolognaise, couscous",
+      "Mardi": "Poisson, fondue poireaux",
+      "Mercredi": "Ratatouille",
+      "Jeudi": "Feuillantine comtoise",
+      "Vendredi": "Bolognaise"
+    }
+  },
+  {
+    "week": "Sem 1",
+    "days": {
+      "Samedi": "Boulettes sauce tomate",
+      "Dimanche": "Poulet",
+      "Lundi": "Grillades",
+      "Mardi": "Poisson, risotto épinards",
+      "Mercredi": "Boulettes",
+      "Jeudi": "Spaetzle, oignons, lardons",
+      "Vendredi": "Restes"
+    }
+  }
+];
 
     function safeLoad(key, fallback) {
       try {
