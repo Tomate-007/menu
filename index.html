@@ -267,31 +267,31 @@
     const DAYS = ["Samedi", "Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"];
 
     const DISHES = [
-      { name: "Ratatouille", seasons: ["printemps", "ete"], ingredients: ["courgettes", "aubergines", "poivrons", "tomates", "oignon", "ail"] },
-      { name: "Blanquette de veau", seasons: ["automne", "hiver"], ingredients: ["veau", "carottes", "champignons", "crème", "riz ou spaetzle"] },
-      { name: "Chili", seasons: ["automne", "hiver"], ingredients: ["viande hachée", "haricots rouges", "tomates concassées", "oignon", "riz"] },
-      { name: "Tortellinis", seasons: ["printemps", "automne", "hiver"], ingredients: ["tortellinis", "sauce tomate ou crème", "parmesan"] },
-      { name: "Poulet curry", seasons: ["printemps", "ete", "automne", "hiver"], ingredients: ["poulet", "curry", "crème ou lait de coco", "riz"] },
-      { name: "Lasagnes", seasons: ["automne", "hiver"], ingredients: ["plaques de lasagnes", "viande hachée ou aubergines", "sauce tomate", "béchamel", "fromage râpé"] },
-      { name: "Baeckeoffe", seasons: ["automne", "hiver"], ingredients: ["pommes de terre", "viandes variées", "oignons", "vin blanc", "herbes"] },
-      { name: "Choucroute", seasons: ["automne", "hiver"], ingredients: ["chou à choucroute", "saucisses", "lard fumé", "pommes de terre"] },
-      { name: "Fleischschnacka", seasons: ["automne", "hiver"], ingredients: ["pâte à nouilles", "viande hachée", "oignon", "persil", "bouillon", "salade verte"] },
-      { name: "Tartes flambées", seasons: ["printemps", "ete", "automne", "hiver"], ingredients: ["pâte fine", "crème épaisse", "fromage blanc", "oignons", "lardons"] },
-      { name: "Bouchées à la reine", seasons: ["automne", "hiver"], ingredients: ["feuilletés", "volaille", "champignons", "crème", "riz"] },
-      { name: "Parmentier de canard", seasons: ["automne", "hiver"], ingredients: ["confit de canard", "pommes de terre", "beurre", "lait"] },
-      { name: "Potée chou", seasons: ["automne", "hiver"], ingredients: ["chou vert", "pommes de terre", "carottes", "viande de porc"] },
-      { name: "Filet mignon", seasons: ["printemps", "automne", "hiver"], ingredients: ["filet mignon", "légumes ou féculents"] },
-      { name: "Brochettes", seasons: ["printemps", "ete"], ingredients: ["viande en brochettes", "légumes ou salade"] },
-      { name: "Grillades", seasons: ["printemps", "ete"], ingredients: ["viandes à griller", "salade ou pommes de terre"] },
-      { name: "Aubergines farcies", seasons: ["printemps", "ete"], ingredients: ["aubergines", "viande hachée", "tomates", "ail", "riz"] },
-      { name: "Tomates farcies", seasons: ["ete"], ingredients: ["tomates", "chair à saucisse", "chapelure", "ail", "riz"] },
-      { name: "Pâtes au thon", seasons: ["printemps", "ete", "automne", "hiver"], ingredients: ["pâtes", "thon", "tomates ou crème"] },
-      { name: "Spaetzle oignons lardons", seasons: ["automne", "hiver"], ingredients: ["spaetzle", "oignons", "lardons"] },
-      { name: "Lentilles", seasons: ["automne", "hiver"], ingredients: ["lentilles", "carottes", "oignon", "saucisses ou lard"] },
-      { name: "Couscous", seasons: ["printemps", "automne", "hiver"], ingredients: ["semoule", "légumes", "viande", "bouillon épicé"] },
-      { name: "Hamburgers", seasons: ["printemps", "ete", "automne", "hiver"], ingredients: ["pains burger", "steaks", "salade", "tomate", "fromage"] },
-      { name: "Pizza", seasons: ["printemps", "ete", "automne", "hiver"], ingredients: ["pâte à pizza", "sauce tomate", "mozzarella", "garnitures"] }
-    ];
+  { "id": "ratatouille", "name": "Ratatouille", "seasons": ["printemps", "ete"], "ingredients": ["courgettes", "aubergines", "poivrons", "tomates", "oignon", "ail"] },
+  { "id": "blanquette-veau", "name": "Blanquette de veau", "seasons": ["automne", "hiver"], "ingredients": ["veau", "carottes", "champignons", "crème", "riz ou spaetzle"] },
+  { "id": "chili", "name": "Chili", "seasons": ["automne", "hiver"], "ingredients": ["viande hachée", "haricots rouges", "tomates concassées", "oignon", "riz"] },
+  { "id": "tortellinis", "name": "Tortellinis", "seasons": ["printemps", "automne", "hiver"], "ingredients": ["tortellinis", "sauce tomate ou crème", "parmesan"] },
+  { "id": "poulet-curry", "name": "Poulet curry", "seasons": ["printemps", "ete", "automne", "hiver"], "ingredients": ["poulet", "curry", "crème ou lait de coco", "riz"] },
+  { "id": "lasagnes", "name": "Lasagnes", "seasons": ["automne", "hiver"], "ingredients": ["plaques de lasagnes", "viande hachée ou aubergines", "sauce tomate", "béchamel", "fromage râpé"] },
+  { "id": "baeckeoffe", "name": "Baeckeoffe", "seasons": ["automne", "hiver"], "ingredients": ["pommes de terre", "viandes variées", "oignons", "vin blanc", "herbes"] },
+  { "id": "choucroute", "name": "Choucroute", "seasons": ["automne", "hiver"], "ingredients": ["chou à choucroute", "saucisses", "lard fumé", "pommes de terre"] },
+  { "id": "fleischschnacka", "name": "Fleischschnacka", "seasons": ["automne", "hiver"], "ingredients": ["pâte à nouilles", "viande hachée", "oignon", "persil", "bouillon", "salade verte"] },
+  { "id": "tartes-flambees", "name": "Tartes flambées", "seasons": ["printemps", "ete", "automne", "hiver"], "ingredients": ["pâte fine", "crème épaisse", "fromage blanc", "oignons", "lardons"] },
+  { "id": "bouchées-reine", "name": "Bouchées à la reine", "seasons": ["automne", "hiver"], "ingredients": ["feuilletés", "volaille", "champignons", "crème", "riz"] },
+  { "id": "parmentier-canard", "name": "Parmentier de canard", "seasons": ["automne", "hiver"], "ingredients": ["confit de canard", "pommes de terre", "beurre", "lait"] },
+  { "id": "potee-chou", "name": "Potée chou", "seasons": ["automne", "hiver"], "ingredients": ["chou vert", "pommes de terre", "carottes", "viande de porc"] },
+  { "id": "filet-mignon", "name": "Filet mignon", "seasons": ["printemps", "automne", "hiver"], "ingredients": ["filet mignon", "légumes ou féculents"] },
+  { "id": "brochettes", "name": "Brochettes", "seasons": ["printemps", "ete"], "ingredients": ["viande en brochettes", "légumes ou salade"] },
+  { "id": "grillades", "name": "Grillades", "seasons": ["printemps", "ete"], "ingredients": ["viandes à griller", "salade ou pommes de terre"] },
+  { "id": "aubergines-farcies", "name": "Aubergines farcies", "seasons": ["printemps", "ete"], "ingredients": ["aubergines", "viande hachée", "tomates", "ail", "riz"] },
+  { "id": "tomates-farcies", "name": "Tomates farcies", "seasons": ["ete"], "ingredients": ["tomates", "chair à saucisse", "chapelure", "ail", "riz"] },
+  { "id": "pates-thon", "name": "Pâtes au thon", "seasons": ["printemps", "ete", "automne", "hiver"], "ingredients": ["pâtes", "thon", "tomates ou crème"] },
+  { "id": "spaetzle-lardons", "name": "Spaetzle oignons lardons", "seasons": ["automne", "hiver"], "ingredients": ["spaetzle", "oignons", "lardons"] },
+  { "id": "lentilles", "name": "Lentilles", "seasons": ["automne", "hiver"], "ingredients": ["lentilles", "carottes", "oignon", "saucisses ou lard"] },
+  { "id": "couscous", "name": "Couscous", "seasons": ["printemps", "automne", "hiver"], "ingredients": ["semoule", "légumes", "viande", "bouillon épicé"] },
+  { "id": "hamburgers", "name": "Hamburgers", "seasons": ["printemps", "ete", "automne", "hiver"], "ingredients": ["pains burger", "steaks", "salade", "tomate", "fromage"] },
+  { "id": "pizza", "name": "Pizza", "seasons": ["printemps", "ete", "automne", "hiver"], "ingredients": ["pâte à pizza", "sauce tomate", "mozzarella", "garnitures"] }
+];
 
     const INITIAL_HISTORY = [
       [
