@@ -4,9 +4,198 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Menu Famille — PWA</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="css/style.css" />
+  <title>Menu Famille</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --border: #334155;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.5rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar h1 { margin: 0; font-size: 1.35rem; }
+    .subtitle { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.88rem; }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .tab-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .controls-bar,
+    .filters,
+    .groceries-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    select,
+    input[type="search"],
+    input[type="text"] {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.95rem;
+    }
+
+    input[type="search"],
+    input[type="text"] {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .days-grid,
+    .cards-grid,
+    .history-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card,
+    .history-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    .day-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .dish-title { margin: 0 0 0.35rem; font-size: 1.05rem; }
+    .meta { font-size: 0.84rem; color: var(--muted); margin-top: 0.25rem; }
+
+    .groceries-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .grocery-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+    }
+
+    .grocery-item.checked span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      z-index: 50;
+    }
+
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -14,9 +203,10 @@
       <h1>🍽️ Menu Famille</h1>
       <p class="subtitle">Semaines, plats récurrents &amp; liste de courses</p>
     </div>
-    <button id="generate-week-btn" class="btn btn-primary" type="button">
-      🎲 Générer une semaine
-    </button>
+    <div class="control-group">
+      <button id="generate-week-btn" class="btn btn-primary" type="button">🎲 Générer une semaine</button>
+      <button id="copy-week-btn" class="btn btn-secondary" type="button">📋 Copier</button>
+    </div>
   </header>
 
   <nav class="tabs" aria-label="Navigation principale">
@@ -27,11 +217,12 @@
   </nav>
 
   <main class="container">
-    <!-- Onglet Semaine -->
     <section id="tab-planning" class="tab-panel active">
-      <div class="week-bar">
-        <label for="week-select">Semaine sélectionnée :</label>
-        <select id="week-select"></select>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="week-select">Semaine :</label>
+          <select id="week-select"></select>
+        </div>
         <button id="save-week-btn" class="btn btn-secondary" type="button">
           💾 Sauvegarder dans l'historique
         </button>
@@ -39,10 +230,9 @@
       <div id="days-grid" class="days-grid"></div>
     </section>
 
-    <!-- Onglet Plats -->
     <section id="tab-dishes" class="tab-panel">
       <div class="filters">
-        <input id="dish-search" type="search" placeholder="Rechercher un plat..." />
+        <input id="dish-search" type="search" placeholder="Rechercher un plat ou un ingrédient..." />
         <select id="season-filter">
           <option value="all">Toutes saisons</option>
           <option value="printemps">Printemps</option>
@@ -54,23 +244,339 @@
       <div id="dishes-list" class="cards-grid"></div>
     </section>
 
-    <!-- Onglet Historique -->
     <section id="tab-history" class="tab-panel">
       <div id="history-list" class="history-list"></div>
     </section>
 
-    <!-- Onglet Courses -->
     <section id="tab-groceries" class="tab-panel">
       <div class="groceries-header">
         <h2>Ingrédients de la semaine</h2>
-        <button id="clear-checks-btn" class="btn btn-secondary" type="button">
-          Réinitialiser les cases
-        </button>
+        <div class="control-group">
+          <input id="custom-grocery-input" type="text" placeholder="Ajouter un article..." />
+          <button id="add-grocery-btn" class="btn btn-primary" type="button">+ Ajouter</button>
+          <button id="clear-checks-btn" class="btn btn-secondary" type="button">Réinitialiser</button>
+        </div>
       </div>
       <ul id="groceries-list" class="groceries-list"></ul>
     </section>
   </main>
 
-  <script src="js/app.js"></script>
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const DAYS = ["Samedi", "Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"];
+
+    const DISHES = [
+      { name: "Ratatouille", seasons: ["printemps", "ete"], ingredients: ["courgettes", "aubergines", "poivrons", "tomates", "oignon", "ail"] },
+      { name: "Blanquette de veau", seasons: ["automne", "hiver"], ingredients: ["veau", "carottes", "champignons", "crème", "riz ou spaetzle"] },
+      { name: "Chili", seasons: ["automne", "hiver"], ingredients: ["viande hachée", "haricots rouges", "tomates concassées", "oignon", "riz"] },
+      { name: "Tortellinis", seasons: ["printemps", "automne", "hiver"], ingredients: ["tortellinis", "sauce tomate ou crème", "parmesan"] },
+      { name: "Poulet curry", seasons: ["printemps", "ete", "automne", "hiver"], ingredients: ["poulet", "curry", "crème ou lait de coco", "riz"] },
+      { name: "Lasagnes", seasons: ["automne", "hiver"], ingredients: ["plaques de lasagnes", "viande hachée ou aubergines", "sauce tomate", "béchamel", "fromage râpé"] },
+      { name: "Baeckeoffe", seasons: ["automne", "hiver"], ingredients: ["pommes de terre", "viandes variées", "oignons", "vin blanc", "herbes"] },
+      { name: "Choucroute", seasons: ["automne", "hiver"], ingredients: ["chou à choucroute", "saucisses", "lard fumé", "pommes de terre"] },
+      { name: "Fleischschnacka", seasons: ["automne", "hiver"], ingredients: ["pâte à nouilles", "viande hachée", "oignon", "persil", "bouillon", "salade verte"] },
+      { name: "Tartes flambées", seasons: ["printemps", "ete", "automne", "hiver"], ingredients: ["pâte fine", "crème épaisse", "fromage blanc", "oignons", "lardons"] },
+      { name: "Bouchées à la reine", seasons: ["automne", "hiver"], ingredients: ["feuilletés", "volaille", "champignons", "crème", "riz"] },
+      { name: "Parmentier de canard", seasons: ["automne", "hiver"], ingredients: ["confit de canard", "pommes de terre", "beurre", "lait"] },
+      { name: "Potée chou", seasons: ["automne", "hiver"], ingredients: ["chou vert", "pommes de terre", "carottes", "viande de porc"] },
+      { name: "Filet mignon", seasons: ["printemps", "automne", "hiver"], ingredients: ["filet mignon", "légumes ou féculents"] },
+      { name: "Brochettes", seasons: ["printemps", "ete"], ingredients: ["viande en brochettes", "légumes ou salade"] },
+      { name: "Grillades", seasons: ["printemps", "ete"], ingredients: ["viandes à griller", "salade ou pommes de terre"] },
+      { name: "Aubergines farcies", seasons: ["printemps", "ete"], ingredients: ["aubergines", "viande hachée", "tomates", "ail", "riz"] },
+      { name: "Tomates farcies", seasons: ["ete"], ingredients: ["tomates", "chair à saucisse", "chapelure", "ail", "riz"] },
+      { name: "Pâtes au thon", seasons: ["printemps", "ete", "automne", "hiver"], ingredients: ["pâtes", "thon", "tomates ou crème"] },
+      { name: "Spaetzle oignons lardons", seasons: ["automne", "hiver"], ingredients: ["spaetzle", "oignons", "lardons"] },
+      { name: "Lentilles", seasons: ["automne", "hiver"], ingredients: ["lentilles", "carottes", "oignon", "saucisses ou lard"] },
+      { name: "Couscous", seasons: ["printemps", "automne", "hiver"], ingredients: ["semoule", "légumes", "viande", "bouillon épicé"] },
+      { name: "Hamburgers", seasons: ["printemps", "ete", "automne", "hiver"], ingredients: ["pains burger", "steaks", "salade", "tomate", "fromage"] },
+      { name: "Pizza", seasons: ["printemps", "ete", "automne", "hiver"], ingredients: ["pâte à pizza", "sauce tomate", "mozzarella", "garnitures"] }
+    ];
+
+    const INITIAL_HISTORY = [
+      {
+        week: "Sem 49",
+        days: {
+          Samedi: "Tartes flambées",
+          Dimanche: "Blanquette de veau",
+          Lundi: "Filet mignon",
+          Mardi: "Pâtes au thon",
+          Mercredi: "Blanquette de veau",
+          Jeudi: "Spaetzle oignons lardons",
+          Vendredi: "Pizza"
+        }
+      },
+      {
+        week: "Sem 48",
+        days: {
+          Samedi: "Bouchées à la reine",
+          Dimanche: "Filet mignon",
+          Lundi: "Couscous",
+          Mardi: "Pâtes au thon",
+          Mercredi: "Bouchées à la reine",
+          Jeudi: "Filet mignon",
+          Vendredi: "Hamburgers"
+        }
+      },
+      {
+        week: "Sem 47",
+        days: {
+          Samedi: "Choucroute",
+          Dimanche: "Filet mignon",
+          Lundi: "Parmentier de canard",
+          Mardi: "Potée chou",
+          Mercredi: "Choucroute",
+          Jeudi: "Pâtes au thon",
+          Vendredi: "Parmentier de canard"
+        }
+      },
+      {
+        week: "Sem 46",
+        days: {
+          Samedi: "Lentilles",
+          Dimanche: "Poulet curry",
+          Lundi: "Potée chou",
+          Mardi: "Pâtes au thon",
+          Mercredi: "Spaetzle oignons lardons",
+          Jeudi: "Poulet curry",
+          Vendredi: "Potée chou"
+        }
+      },
+      {
+        week: "Sem 35",
+        days: {
+          Samedi: "Brochettes",
+          Dimanche: "Poulet curry",
+          Lundi: "Grillades",
+          Mardi: "Pâtes au thon",
+          Mercredi: "Tortellinis",
+          Jeudi: "Aubergines farcies",
+          Vendredi: "Pizza"
+        }
+      },
+      {
+        week: "Sem 14",
+        days: {
+          Samedi: "Tortellinis",
+          Dimanche: "Baeckeoffe",
+          Lundi: "Filet mignon",
+          Mardi: "Lentilles",
+          Mercredi: "Tortellinis",
+          Jeudi: "Baeckeoffe",
+          Vendredi: "Filet mignon"
+        }
+      }
+    ];
+
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    let historyWeeks = safeLoad("menu_famille_history_v2", INITIAL_HISTORY);
+    if (!Array.isArray(historyWeeks) || historyWeeks.length === 0) {
+      historyWeeks = [...INITIAL_HISTORY];
+    }
+
+    let currentWeek = safeLoad("menu_famille_current_v2", null);
+    if (!currentWeek || typeof currentWeek !== "object") {
+      currentWeek = { ...historyWeeks[0].days };
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function renderWeekSelect() {
+      const select = document.getElementById("week-select");
+      select.innerHTML = historyWeeks
+        .map((w, i) => `<option value="${i}">${escapeHtml(w.week || "Semaine " + (i + 1))}</option>`)
+        .join("");
+      select.onchange = (e) => {
+        const chosen = historyWeeks[Number(e.target.value)];
+        if (chosen && chosen.days) {
+          currentWeek = { ...chosen.days };
+          localStorage.setItem("menu_famille_current_v2", JSON.stringify(currentWeek));
+          renderCurrentWeek();
+          renderGroceries();
+        }
+      };
+    }
+
+    function renderCurrentWeek() {
+      const grid = document.getElementById("days-grid");
+      const names = DISHES.map((d) => d.name);
+
+      grid.innerHTML = DAYS.map((day) => {
+        const val = currentWeek[day] || names[0];
+        const allOptions = [...new Set([...names, val])];
+        return `
+          <div class="card">
+            <div class="day-label">${day}</div>
+            <select data-day="${day}" class="day-select" style="width:100%">
+              ${allOptions.map((n) => `<option value="${escapeHtml(n)}" ${n === val ? "selected" : ""}>${escapeHtml(n)}</option>`).join("")}
+            </select>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".day-select").forEach((sel) => {
+        sel.addEventListener("change", (e) => {
+          currentWeek[e.target.dataset.day] = e.target.value;
+          localStorage.setItem("menu_famille_current_v2", JSON.stringify(currentWeek));
+          renderGroceries();
+        });
+      });
+    }
+
+    function generateRandomWeek() {
+      const shuffled = [...DISHES].sort(() => Math.random() - 0.5);
+      DAYS.forEach((day, i) => {
+        currentWeek[day] = shuffled[i % shuffled.length].name;
+      });
+      localStorage.setItem("menu_famille_current_v2", JSON.stringify(currentWeek));
+      renderCurrentWeek();
+      renderGroceries();
+      showToast("Nouvelle semaine générée !");
+    }
+
+    function saveWeekToHistory() {
+      const label = `Semaine du ${new Date().toLocaleDateString("fr-FR")}`;
+      historyWeeks.unshift({ week: label, days: { ...currentWeek } });
+      localStorage.setItem("menu_famille_history_v2", JSON.stringify(historyWeeks));
+      renderWeekSelect();
+      renderHistory();
+      showToast("Semaine sauvegardée dans l'historique !");
+    }
+
+    function renderDishes() {
+      const q = (document.getElementById("dish-search").value || "").toLowerCase().trim();
+      const season = document.getElementById("season-filter").value;
+      const list = document.getElementById("dishes-list");
+
+      const filtered = DISHES.filter((d) => {
+        const matchSeason = season === "all" || d.seasons.includes(season);
+        const matchQ = !q ||
+          d.name.toLowerCase().includes(q) ||
+          d.ingredients.some((i) => i.toLowerCase().includes(q));
+        return matchSeason && matchQ;
+      });
+
+      list.innerHTML = filtered.map((d) => `
+        <div class="card">
+          <h3 class="dish-title">${escapeHtml(d.name)}</h3>
+          <div class="meta">Saisons : ${escapeHtml(d.seasons.join(", "))}</div>
+          <div class="meta">Ingrédients : ${escapeHtml(d.ingredients.join(", "))}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderHistory() {
+      const container = document.getElementById("history-list");
+      container.innerHTML = historyWeeks.map((entry) => `
+        <div class="history-item">
+          <h3 class="dish-title">${escapeHtml(entry.week)}</h3>
+          ${DAYS.map((day) => `<div class="meta"><strong>${day} :</strong> ${escapeHtml((entry.days && entry.days[day]) || "-")}</div>`).join("")}
+        </div>
+      `).join("");
+    }
+
+    function renderGroceries() {
+      const list = document.getElementById("groceries-list");
+      const checked = safeLoad("menu_famille_checked_v2", {});
+      const extras = safeLoad("menu_famille_extras_v2", []);
+      const set = new Set();
+
+      DAYS.forEach((day) => {
+        const dishName = (currentWeek[day] || "").toLowerCase();
+        const found = DISHES.find((d) => d.name.toLowerCase() === dishName) ||
+                      DISHES.find((d) => dishName.includes(d.name.toLowerCase()));
+        if (found) {
+          found.ingredients.forEach((ing) => set.add(ing));
+        }
+      });
+
+      extras.forEach((ext) => set.add(ext));
+
+      const items = [...set].sort((a, b) => a.localeCompare(b, "fr"));
+      list.innerHTML = items.map((ing) => {
+        const isChecked = Boolean(checked[ing]);
+        return `
+          <li class="grocery-item ${isChecked ? "checked" : ""}">
+            <input type="checkbox" ${isChecked ? "checked" : ""} data-ing="${escapeHtml(ing)}" />
+            <span>${escapeHtml(ing)}</span>
+          </li>
+        `;
+      }).join("");
+
+      list.querySelectorAll('input[type="checkbox"]').forEach((box) => {
+        box.addEventListener("change", (e) => {
+          const ing = e.target.dataset.ing;
+          checked[ing] = e.target.checked;
+          localStorage.setItem("menu_famille_checked_v2", JSON.stringify(checked));
+          e.target.parentElement.classList.toggle("checked", e.target.checked);
+        });
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    document.getElementById("generate-week-btn").addEventListener("click", generateRandomWeek);
+    document.getElementById("save-week-btn").addEventListener("click", saveWeekToHistory);
+    document.getElementById("copy-week-btn").addEventListener("click", () => {
+      const txt = DAYS.map((d) => `${d} : ${currentWeek[d] || "-"}`).join("\n");
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      showToast("Semaine copiée !");
+    });
+    document.getElementById("dish-search").addEventListener("input", renderDishes);
+    document.getElementById("season-filter").addEventListener("change", renderDishes);
+    document.getElementById("add-grocery-btn").addEventListener("click", () => {
+      const input = document.getElementById("custom-grocery-input");
+      const val = input.value.trim();
+      if (!val) return;
+      const extras = safeLoad("menu_famille_extras_v2", []);
+      if (!extras.includes(val)) {
+        extras.push(val);
+        localStorage.setItem("menu_famille_extras_v2", JSON.stringify(extras));
+      }
+      input.value = "";
+      renderGroceries();
+    });
+    document.getElementById("clear-checks-btn").addEventListener("click", () => {
+      localStorage.removeItem("menu_famille_checked_v2");
+      localStorage.removeItem("menu_famille_extras_v2");
+      renderGroceries();
+      showToast("Liste réinitialisée");
+    });
+
+    renderWeekSelect();
+    renderCurrentWeek();
+    renderDishes();
+    renderHistory();
+    renderGroceries();
+  </script>
 </body>
 </html>
